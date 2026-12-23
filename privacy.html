@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#00e5ff">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex">
+  <title>プライバシー案内｜垢抜けロードマップ診断</title>
+  <link rel="icon" href="./char-face.webp">
+  <link rel="preload" href="./fonts/akanuke-jp-a.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="wrap doc">
+  <p><a href="./index.html">診断に戻る</a></p>
+  <h1>プライバシー案内</h1>
+  <p id="lead"></p>
+
+  <h2>集めるもの・集めないもの</h2>
+  <table>
+    <tr><th>集めるもの</th><td>選択式の回答（年齢層、恋愛の状況、目標、悩み、習慣、予算、時間、制約など）、目標日、診断結果（優先順位・スコア・計画の期間）、完了した日時、診断や設問のバージョン、ランダムに発行した診断ID、初回か再診断かの区別</td></tr>
+    <tr><th>集めないもの</th><td>名前、メールアドレス、電話番号、InstagramのID、住所、学校名、顔写真、自由に書いた文章。チェックした進み具合、あとから変えた予算や目標日も送りません</td></tr>
+    <tr><th>記録のしかた</th><td>診断1回につき1件の記録として保存します。複数の回答が組み合わさった記録なので、名前がなくても「完全な匿名」とは言い切らず、公開せずに管理します</td></tr>
+  </table>
+
+  <h2>使いみち</h2>
+  <p>どんな悩みや目標が多いかを集計し、Instagramの発信内容、診断や教材などサービスの改善に使います。個別の営業連絡や、利用者を追いかける目的には使いません。集計結果を公開するときは、人数の少ない組み合わせを伏せて、個人が推測されないようにします。</p>
+
+  <h2>送り先と、アクセスの記録</h2>
+  <p>診断が完了したときに、回答と結果を Google LLC の Google Apps Script に送り、運営者だけが見られるGoogleスプレッドシートに保存します。運営者がIPアドレスや端末の情報を受け取ったり、保存したりすることはありません。</p>
+  <p>このサイトを公開しているGitHub（GitHub Pages）と、送り先のGoogleは、サービスの提供や安全のために、IPアドレスなどのアクセス記録を各社の方針に沿って扱うことがあります。運営者がその記録を回答と結び付けることはありません。</p>
+
+  <h2>保存期間</h2>
+  <p>保存から<b id="months"></b>か月を過ぎた記録は、自動で削除します。</p>
+
+  <h2>この端末に残るもの</h2>
+  <p>回答、診断結果、チェックした記録は、この端末のブラウザの中（localStorage）に保存します。結果画面の「この端末のデータを初期化する」で消せます。</p>
+
+  <h2 id="off">回答データを送らない設定</h2>
+  <p id="off-s"></p>
+  <button type="button" class="btn btn--sub" id="off-b"></button>
+
+  <h2 id="delete">送信した回答を削除する</h2>
+  <p>診断IDがわかれば、保存された記録をここから削除できます。診断IDは結果画面のいちばん下に表示されます。</p>
+  <label class="aim__date">診断ID<input type="text" id="del-id" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"></label>
+  <button type="button" class="btn" id="del-b">この診断IDの記録を削除する</button>
+  <p id="del-m" role="status"></p>
+
+  <h2>18歳未満の人へ</h2>
+  <p>答えたくないときは、上の「送らない設定」を選んでも、診断は同じように使えます。心配なことがあれば、保護者の人と一緒に読んでください。</p>
+
+  <h2>運営者と連絡先</h2>
+  <p><span id="op"></span><br>連絡先：<a id="ct" rel="noopener noreferrer" target="_blank"></a></p>
+  <p>連絡するときに、名前や回答の内容を書く必要はありません。</p>
+</main>
+<script src="./config.js"></script>
+<script src="./sync.js"></script>
+<script>
+(function () {
+  var C = window.APP_CONFIG, S = window.SYNC, $ = function (i) { return document.getElementById(i); };
+  $('lead').textContent = S.enabled() ? '回答内容は、個人を特定しない形で集計・分析し、コンテンツやサービスの改善に活用します。' : '現在、回答データの送信は行っていません。回答と結果は、この端末のブラウザの中だけに保存されます。以下は、送信を行う場合の取扱いです。';
+  $('months').textContent = C.retentionMonths; $('op').textContent = C.operatorName; $('ct').textContent = C.contactLabel;
+  if (/^(https:|mailto:)/.test(C.contactUrl || '')) $('ct').href = C.contactUrl;
+  function off() { var o = S.isOff(); $('off-s').textContent = o ? '今は「送らない」設定です。診断は同じように使えます。' : '「送らない」にしても、診断の内容や使える機能は変わりません。'; $('off-b').textContent = o ? '送る設定に戻す' : '回答データを送らない'; }
+  off(); $('off-b').onclick = function () { S.setOff(!S.isOff()); off(); };
+  try { var r = JSON.parse(localStorage.getItem('akanuke-roadmap-v1')); if (r && r.res && r.res.sent) $('del-id').value = r.res.id; } catch (e) { }
+  $('del-b').onclick = function () {
+    var id = $('del-id').value.trim().toLowerCase(), m = $('del-m');
+    if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(id)) { m.textContent = '診断IDの形が正しくありません。結果画面からコピーしてください。'; return; }
+    $('del-b').disabled = true; m.textContent = '削除しています…';
+    S.remove(id).then(function (ok) {
+      $('del-b').disabled = false;
+      m.textContent = ok ? '削除が完了しました。この診断IDの記録は残っていません。' : '削除できたか確認できませんでした。時間をおいてもう一度試すか、下の連絡先にお知らせください。';
+      if (ok) try { var x = JSON.parse(localStorage.getItem('akanuke-roadmap-v1')); if (x && x.res && x.res.id === id) { x.res.sent = false; localStorage.setItem('akanuke-roadmap-v1', JSON.stringify(x)); } } catch (e) { }
+    });
+  };
+})();
+</script>
+</body>
+</html>

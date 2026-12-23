@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#00e5ff">
+  <meta name="color-scheme" content="light">
+  <title>垢抜けロードマップ診断｜次のイベントから逆算する自分磨き計画</title>
+  <meta name="description" content="「今の自分」と「なりたい自分」を分析して、あなただけの垢抜けロードマップを作成。目標の日・予算・使える時間から逆算します。登録不要・無料。">
+  <meta property="og:title" content="垢抜けロードマップ診断">
+  <meta property="og:description" content="次のイベントまでに、別人級の垢抜けを。目標の日から逆算した計画を無料で作れます。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./char-face.webp">
+  <link rel="preload" href="./fonts/akanuke-jp-a.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main">本文へスキップ</a>
+  <main id="main">
+
+    <!-- トップ -->
+    <section class="scr" id="scr-top">
+      <header class="bar"><span class="bar__mark" aria-hidden="true">垢</span><span class="bar__name">垢抜けロードマップ診断</span><span class="bar__by" id="top-by"></span></header>
+      <div class="hero">
+        <h1>次のイベントまでに、<br>別人級の<em>垢抜け</em>を。</h1>
+        <p class="hero__sub">「今の自分」と「なりたい自分」を分析して、あなただけの垢抜けロードマップを作成。</p>
+        <div id="top-cta"></div>
+        <ul class="facts"><li>登録不要</li><li>無料</li><li>スマホ対応</li><li>約5分</li></ul>
+        <div class="hero__char" data-char><p>逆算したら、今日やることは小さいで。</p><img src="./char.webp" width="581" height="760" alt="「関西人」と書かれたTシャツを着た、ヘッドバンドのキャラクター"></div>
+      </div>
+      <div class="wrap">
+        <h2 class="h-sec">次のイベントまでに、<br>自分史上最高の自分へ。</h2>
+        <ol class="count__list" id="top-events" aria-label="今日から数えた、各イベントまでの日数"></ol>
+        <h2 class="h-sec">わかること</h2>
+        <dl class="gives">
+          <div><dt>いつまでに</dt><dd>目標の日から逆算した、週ごと・月ごとの計画</dd></div>
+          <div><dt>何を</dt><dd>10の領域から選んだ優先順位TOP5と、その理由</dd></div>
+          <div><dt>いくらで</dt><dd>月0円からの予算配分。0円でもできる行動だけで組めます</dd></div>
+          <div><dt>何分で</dt><dd>1日5分なら5分ぶん。続けられる量に合わせます</dd></div>
+        </dl>
+        <p class="note" id="top-notice"></p>
+        <p class="note">この診断は医学的な診断ではありません。表示されるスコアは行動の順番を決めるための目安で、外見の点数ではありません。</p>
+        <p class="note"><a href="./privacy.html">プライバシー案内</a></p>
+      </div>
+    </section>
+
+    <!-- 質問 -->
+    <section class="scr" id="scr-quiz" hidden>
+      <header class="qh">
+        <button type="button" class="qh__back" id="q-back">戻る</button>
+        <p class="qh__step" id="q-step"></p>
+        <p class="qh__left" id="q-left"></p>
+        <div class="qh__bar" role="progressbar" aria-label="回答の進み具合" aria-valuemin="0" aria-valuemax="100" id="q-bar"><i></i></div>
+      </header>
+      <div class="qb" id="q-body"></div>
+      <div class="qf" id="q-foot"><button type="button" class="btn" id="q-next">次へ</button></div>
+    </section>
+
+    <!-- 作成中 -->
+    <section class="scr calc" id="scr-calc" hidden aria-live="polite">
+      <p class="calc__n" id="calc-n"></p>
+      <p class="calc__t">目標の日から逆算しています</p>
+    </section>
+
+    <!-- 結果 -->
+    <section class="scr" id="scr-res" hidden></section>
+  </main>
+
+  <nav class="tab" id="tab" aria-label="結果の目次" hidden>
+    <a href="#s-today">今日</a><a href="#s-top5">優先順位</a><a href="#s-road">計画</a><a href="#s-money">予算</a><a href="#s-save">保存</a>
+  </nav>
+  <dialog class="dlg" id="dlg"></dialog>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <noscript><p class="wrap">この診断はJavaScriptを使います。ブラウザの設定でJavaScriptを有効にしてください。</p></noscript>
+
+  <script src="./config.js"></script>
+  <script src="./data.js"></script>
+  <script src="./tasks.js"></script>
+  <script src="./engine.js"></script>
+  <script src="./sync.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
